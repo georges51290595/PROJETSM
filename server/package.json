@@ -1,0 +1,35 @@
+{
+  "name": "sm-appointment-server",
+  "version": "1.0.0",
+  "description": "Serveur API pour le système de rendez-vous médical",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:setup": "psql -U postgres -f database/schema.sql",
+    "db:reset": "psql -U postgres -c \"DROP DATABASE IF EXISTS sm_rdv;\" && npm run db:setup"
+  },
+  "keywords": [
+    "medical",
+    "appointment",
+    "express",
+    "postgresql"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.9.7",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
